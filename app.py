@@ -2,12 +2,17 @@ import streamlit as st
 from google import genai
 from PIL import Image
 
-st.set_page_config(page_title="Pasar Ilmu AI", page_icon="📚")
-st.title("📚 Pasar Ilmu AI")
+st.set_page_config(page_title="Pasar Ilmu", page_icon="📚")
+st.title("📚 Pasar Ilmu")
 st.subheader("Democratizing SPM & STPM revision for every student.")
 
-# Sidebar for API Key input
-api_key = st.sidebar.text_input("Enter Gemini API Key", type="password")
+# Automatically fetch key from Streamlit Secrets, with optional sidebar fallback
+api_key = st.secrets.get("GEMINI_API_KEY", "")
+
+# Optional sidebar input if someone wants to use their own key
+user_key = st.sidebar.text_input("Gemini API Key (Optional)", value="", type="password")
+if user_key:
+    api_key = user_key
 
 uploaded_file = st.file_uploader("Upload a photo of handwritten notes or a tough SPM question:", type=["jpg", "png", "jpeg"])
 
@@ -17,7 +22,7 @@ if uploaded_file:
     
     if st.button("🔍 Explain Step-by-Step"):
         if not api_key:
-            st.error("Please enter your Gemini API Key in the sidebar first!")
+            st.error("API Key not found. Please add GEMINI_API_KEY to Streamlit Secrets!")
         else:
             with st.spinner("Gemini is analyzing your document..."):
                 try:
