@@ -17,7 +17,7 @@
 ## 🛠️ Tech Stack
 
 * **Frontend:** [Streamlit](https://streamlit.io/)
-* **AI Engine:** [Google Gemini 2.5 Flash](https://aistudio.google.com/)
+* **AI Engine:** [Google Gemini 3.6 Flash](https://aistudio.google.com/)
 * **Language & SDK:** Python 3.10+ (`google-genai`, `Pillow`)
 
 ---
