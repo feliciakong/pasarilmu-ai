@@ -29,7 +29,7 @@ if uploaded_file:
                     3. Explain the concepts in simple Bahasa Melayu or natural Malaysian English.
                     """
                     response = client.models.generate_content(
-                        model="gemini-2.5-flash",
+                        model="gemini-3.6-flash",
                         contents=[image, prompt]
                     )
                     st.success("Analysis Complete!")
